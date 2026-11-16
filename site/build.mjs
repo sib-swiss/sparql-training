@@ -220,11 +220,17 @@ function extractTitle(markdown, fallback) {
   return match ? match[1].trim() : fallback;
 }
 
+// Display names for the language switch, see renderLangSwitch().
+const LANG_NAMES = { en: 'English', fr: 'Français' };
+
+// Translations are reached from the language switch on their English page,
+// so only English pages get a nav entry.
 function renderNav(currentOut) {
   const base = depthPrefix(currentOut);
+  const navPages = PAGES.filter((p) => p.lang === 'en');
 
   const groupPages = new Map();
-  for (const page of PAGES) {
+  for (const page of navPages) {
     if (!page.group) continue;
     if (!groupPages.has(page.group)) groupPages.set(page.group, []);
     groupPages.get(page.group).push(page);
@@ -233,7 +239,7 @@ function renderNav(currentOut) {
   const renderedGroups = new Set();
   const items = [];
 
-  for (const page of PAGES) {
+  for (const page of navPages) {
     if (page.group) {
       if (renderedGroups.has(page.group)) continue;
       renderedGroups.add(page.group);
@@ -341,11 +347,34 @@ const BIOSCHEMAS_TRAININGMATERIAL_PROFILE = 'https://bioschemas.org/profiles/Tra
 // Front matter keys used by the site itself, not part of the JSON-LD.
 const SITE_KEYS = new Set(['nav', 'order']);
 
+// A page with translations gets a small "English · Français" switch linking
+// them. English comes first.
+function translationsOf(page) {
+  return PAGES.filter((p) => p.translationKey === page.translationKey).sort(
+    (a, b) => (a.lang === 'en' ? -1 : b.lang === 'en' ? 1 : a.lang.localeCompare(b.lang))
+  );
+}
+
+function renderLangSwitch(page) {
+  const group = translationsOf(page);
+  if (group.length < 2) return '';
+  const base = depthPrefix(page.out);
+  const items = group
+    .map((p) => {
+      const name = escapeHtml(LANG_NAMES[p.lang] || p.lang);
+      if (p.out === page.out) return `<span class="current">${name}</span>`;
+      return `<a href="${base}${p.out}" hreflang="${p.lang}">${name}</a>`;
+    })
+    .join(' · ');
+  return `<p class="lang-switch">${items}</p>`;
+}
+
 function buildBioschemasJsonLd(page, frontMatter, title) {
   const data = Object.fromEntries(Object.entries(frontMatter).filter(([key]) => !SITE_KEYS.has(key)));
   if (Object.keys(data).length === 0) return null;
 
   const url = `${SITE_URL}${page.out}`;
+  const translations = translationsOf(page).filter((p) => p.out !== page.out);
   return {
     '@context': 'https://schema.org/',
     '@type': 'LearningResource',
@@ -353,8 +382,9 @@ function buildBioschemasJsonLd(page, frontMatter, title) {
     'http://purl.org/dc/terms/conformsTo': { '@id': BIOSCHEMAS_TRAININGMATERIAL_PROFILE, '@type': 'CreativeWork' },
     name: title,
     url,
-    inLanguage: 'en',
+    inLanguage: page.lang,
     ...data,
+    ...(translations.length ? { workTranslation: translations.map((p) => ({ '@id': `${SITE_URL}${p.out}` })) } : {}),
   };
 }
 
@@ -380,6 +410,8 @@ function buildPages(md, layout, notebookFor, quartoFor) {
     const html = layout
       .replaceAll('{{TITLE}}', escapeHtml(title))
       .replaceAll('{{BASE}}', base)
+      .replace('{{HTMLLANG}}', page.lang)
+      .replace('{{LANGSWITCH}}', renderLangSwitch(page))
       .replace('{{BIOSCHEMAS}}', renderBioschemas(doc))
       .replace('{{NAV}}', renderNav(page.out))
       .replace('{{NOTEBOOK}}', renderDownloadLinks(base, notebookFor.get(page.out), quartoFor.get(page.out)))

@@ -146,6 +146,20 @@ See `Rhea/01_rhea.md` for an example.
    The combined file's `@context` is `{"@vocab": "http://schema.org/"}`, not the `"https://schema.org/"` string.
    The string form makes `jsonld.toRDF()` download the schema.org context on every build.
 
+## Adding a translation of an existing page
+
+A page can exist in more than one language.
+See the `MetaNetX/*.md` and `MetaNetX/*.fr.md` pairs for an example.
+
+1. Put the translation next to the original, with the language code before `.md`: `01_id_mapping.fr.md` translates `01_id_mapping.md`.
+   The file name is what pairs them; there is nothing else to register.
+2. Add the language's display name to `LANG_NAMES` in `site/build.mjs` the first time a new language is used.
+3. Both pages get a small "English · Français" switch at the top, and their Bioschemas markup links them with `workTranslation`.
+   A translation gets no nav entry of its own; readers reach it from the switch on the English page.
+4. Example blocks, the verifier and the notebook/Quarto exports work the same on a translated page.
+   Only the prose (and any `#` comments in queries) needs translating.
+   The notes added to the notebook and Quarto downloads stay in English.
+
 ## Adding a new *kind* of fence block
 
 The conventions above are all you need for an ordinary tutorial page.

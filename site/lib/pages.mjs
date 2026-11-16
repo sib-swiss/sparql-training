@@ -10,6 +10,10 @@
 //   the dropdown is named after the directory and comes last.
 // - A page's own front matter `nav: ...` is its short title in the nav. Without
 //   it the page's first `# heading` is used.
+// - A file named `<name>.<lang>.md` (e.g. `01_id_mapping.fr.md`) is a
+//   translation of `<name>.md`. It gets `lang` set to that code and is left
+//   out of the nav; every page shares a `translationKey` with its
+//   translations so the build can link them.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
@@ -37,10 +41,16 @@ function firstHeading(markdown) {
   return match ? match[1].trim() : null;
 }
 
+const DEFAULT_LANG = 'en';
+const TRANSLATION = /^(.*)\.([a-z]{2})\.md$/;
+
 function page(root, src, group) {
   const { data, body } = readFrontMatter(path.join(root, src));
   const title = data.nav || firstHeading(body) || path.basename(src, '.md');
-  return { src, out: src.replace(/\.md$/, '.html'), title, ...(group ? { group } : {}) };
+  const translation = src.match(TRANSLATION);
+  const lang = translation ? translation[2] : DEFAULT_LANG;
+  const translationKey = translation ? translation[1] : src.replace(/\.md$/, '');
+  return { src, out: src.replace(/\.md$/, '.html'), title, lang, translationKey, ...(group ? { group } : {}) };
 }
 
 // The top-level directories with pages, as { dir, group, order }, in nav order.

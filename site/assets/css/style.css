@@ -258,6 +258,25 @@ main {
   }
 }
 
+.lang-switch {
+  margin: 0 0 0.5rem;
+  text-align: right;
+  font-size: 0.85rem;
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .current {
+    font-weight: 600;
+  }
+}
+
 .download {
   margin: 0 0 0.5rem;
   text-align: right;
