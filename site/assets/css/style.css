@@ -243,28 +243,84 @@ main {
   }
 }
 
-.notebook-download {
+.download {
   margin: 0 0 0.5rem;
   text-align: right;
-}
 
-.notebook-download a {
-  display: inline-block;
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
+  details {
+    display: inline-block;
+    position: relative;
+    text-align: left;
 
-.notebook-download a + a {
-  margin-left: 0.5rem;
-}
+    &[open] summary {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
 
-.notebook-download a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: '';
+    }
+
+    &::after {
+      content: '\25BE';
+      font-size: 0.7em;
+      position: relative;
+      top: 1px;
+    }
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    z-index: 30;
+
+    a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+
+      &:hover {
+        background: var(--code-bg);
+        color: var(--accent);
+      }
+    }
+  }
 }
 
 h1, h2, h3, h4 { line-height: 1.25; }
