@@ -7,7 +7,7 @@ nav: Across databases with MetaNetX
 A lipidomics dataset rarely uses SwissLipids identifiers.
 More often it has HMDB, KEGG or ChEBI identifiers, sometimes mixed in one table.
 The [MetaNetX tutorial](../MetaNetX/00_introduction.md) shows how MetaNetX groups identifiers from many databases into sets.
-This page uses those sets to get from an HMDB or KEGG identifier to a SwissLipids lipid, and then uses the SwissLipids ranks from the [previous page](03_chebi_extension.md) to see how detailed that identifier really is.
+This page uses those sets to get from an HMDB or KEGG identifier to a SwissLipids lipid, and then uses the SwissLipids ranks from the [hierarchy page](03_hierarchy.md) to see how detailed that identifier really is.
 
 MetaNetX lists SwissLipids as one of its sources.
 A MetaNetX set links to a SwissLipids lipid with `mnx:chemXref`, and the object of that link is the SwissLipids IRI itself, like `https://swisslipids.org/rdf/SLM_000117151`.

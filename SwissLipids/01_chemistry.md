@@ -116,7 +116,7 @@ The lipid is also linked to ChEBI with `owl:equivalentClass`.
 This says that SwissLipids and ChEBI describe the same compound.
 Here, `SLM:000117151` is the same as `CHEBI:75529`.
 A plain SPARQL query does not treat the two as one by itself, so to go from a ChEBI identifier to the lipid, or back, you follow the `owl:equivalentClass` link in the query.
-The [third page](03_chebi_extension.md) shows how SwissLipids classes fit with ChEBI.
+The [ChEBI page](04_ChEBI.md) shows how SwissLipids classes fit with ChEBI.
 
 ```sparql fixture=swisslipids-chemistry
 PREFIX owl: <http://www.w3.org/2002/07/owl#>

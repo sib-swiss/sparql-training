@@ -12,7 +12,8 @@ The tutorial pages:
 
  1. [names, structures & images](01_chemistry.md) - the chemistry every lipid has
  2. [components & parts](02_components.md) - the chains a lipid is made of
- 3. [extending ChEBI](03_chebi_extension.md) - ranks, naming rules, and how everything fits in the hierarchy
- 4. [across databases with MetaNetX](04_metanetx.md) - from HMDB, KEGG or ChEBI identifiers to SwissLipids, via MetaNetX
+ 3. [hierarchy & ranks](03_hierarchy.md) - the lipid hierarchy, ranks and the naming rules for each rank
+ 4. [linking to ChEBI](04_ChEBI.md) - which SwissLipids classes are the same as a ChEBI class
+ 5. [across databases with MetaNetX](05_MetaNetX.md) - from HMDB, KEGG or ChEBI identifiers to SwissLipids, via MetaNetX
 
 The public endpoint is at [sparql.swisslipids.org](https://sparql.swisslipids.org/sparql/).

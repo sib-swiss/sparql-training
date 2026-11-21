@@ -235,4 +235,4 @@ ORDER BY ?abbreviation
 The same is true for `SLM:derivedFrom`.
 The structural subspecies points to a ChEBI class for "an octadecenoate", while the isomeric subspecies point to the exact one, (9Z)-octadecenoate (`CHEBI:30823`).
 
-The [next page](03_chebi_extension.md) adds the rank, which says how detailed the lipid's description is, and shows how ranks, names and ChEBI fit together.
+The [next page](03_hierarchy.md) adds the rank, which says how detailed the lipid's description is, and the naming rules that go with each rank.
