@@ -1,3 +1,7 @@
+---
+nav: Disease
+---
+
 # Disease
 
 This page shows you how UniProtKB annotates the diseases a protein is known or thought to be involved in.

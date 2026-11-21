@@ -4,48 +4,30 @@ import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import MarkdownIt from 'markdown-it';
 import { parseFenceAttrs } from './lib/blocks.mjs';
+import { findPages, splitFrontMatter } from './lib/pages.mjs';
 import { exportNotebooks } from './export-notebooks.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '_site');
 
-function mdToHtml(src) {
-  return src.replace(/\.md$/, '.html');
-}
+// Ordered list of pages that make up the site nav, found from the directory
+// structure -- see site/lib/pages.mjs for the rules. Pages sharing a `group`
+// are folded into one dropdown in the header nav.
+export const PAGES = findPages(ROOT);
 
-// Ordered list of pages that make up the site nav, plus their source markdown.
-// Add new pages here -- just `src`, `title` and (optionally) `group`; `out` is
-// derived from `src` automatically (every page's output is that same path
-// with `.html` instead of `.md`, with no exceptions so far) unless a def sets
-// its own `out` explicitly. Pages sharing a `group` are folded into one
-// dropdown in the header nav, in the order they first appear.
-export const PAGES = [
-  { src: 'index.md', title: 'Home' },
-  { src: 'intro/tutorial.md', title: 'RDF & linked data', group: 'Basics' },
-  { src: 'basic/tutorial.md', title: 'SPARQL querying data', group: 'Basics' },
-  { src: 'intro/formats.md', title: 'RDF file formats', group: 'Basics' },
-  { src: 'intro/schema_org.md', title: 'schema.org & Bioschemas', group: 'Basics' },
-  { src: 'UniProt/00_introduction.md', title: 'Introduction', group: 'UniProt' },
-  { src: 'UniProt/01_basic_information.md', title: 'Basic information', group: 'UniProt' },
-  { src: 'UniProt/02_protein_name.md', title: 'Protein names', group: 'UniProt' },
-  { src: 'UniProt/03_replicon_gene.md', title: 'Replicon & genes', group: 'UniProt' },
-  { src: 'UniProt/04_taxonomy.md', title: 'Taxonomy', group: 'UniProt' },
-  { src: 'UniProt/05_sequence.md', title: 'Sequence & isoforms', group: 'UniProt' },
-  { src: 'UniProt/06_domains_topology.md', title: 'Domains & topology', group: 'UniProt' },
-  { src: 'UniProt/07_variants.md', title: 'Natural variants', group: 'UniProt' },
-  { src: 'UniProt/08_disease.md', title: 'Disease', group: 'UniProt' },
-  { src: 'UniProt/09_cross_references.md', title: 'Cross-references', group: 'UniProt' },
-  { src: 'UniProt/10_evidence_citation.md', out: 'UniProt/10_evidence_citation.html', title: 'Evidence & citations', group: 'UniProt' },
-  { src: 'UniProt/11_transporters.md', title: 'Transporters', group: 'UniProt' },
-  { src: 'UniProt/12_metabolism.md', out: 'UniProt/12_metabolism.html', title: 'Metabolism & Rhea', group: 'UniProt' },
-  { src: 'UniProt/13_classification.md', out: 'UniProt/13_classification.html', title: 'GO terms & keywords', group: 'UniProt' },
-  { src: 'UniProt/14_chemistry.md', title: 'Chemistry', group: 'UniProt' },
-  { src: 'Rhea/rhea.md', title: 'Metabolism', group: 'Rhea' },
-  { src: 'Rhea/citations-xrefs.md', title: 'Citations & cross-references', group: 'Rhea' },
-  { src: 'tools/tools.md', title: 'Tools & ecosystem', group: 'Basics' },
-  { src: 'intro/tips-and-tricks.md', title: 'Tips and tricks: publishing your own RDF', group: 'Basics' },
-].map((def) => ({ out: mdToHtml(def.src), ...def }));
+// Pages that moved: the old URL gets a small page that sends the reader on,
+// so links from elsewhere keep working. Old output path -> new output path.
+const REDIRECTS = {
+  'intro/tutorial.html': 'basic/01_rdf.html',
+  'intro/formats.html': 'basic/02_formats.html',
+  'basic/tutorial.html': 'basic/03_sparql.html',
+  'intro/schema_org.html': 'basic/04_schema_org.html',
+  'tools/tools.html': 'basic/05_tools.html',
+  'intro/tips-and-tricks.html': 'basic/06_tips_and_tricks.html',
+  'Rhea/rhea.html': 'Rhea/01_rhea.html',
+  'Rhea/citations-xrefs.html': 'Rhea/02_citations_xrefs.html',
+};
 
 function depthPrefix(outRelPath) {
   const depth = outRelPath.split('/').length - 1;
@@ -339,7 +321,7 @@ function renderNotebookLink(base, notebookPath) {
 function buildPages(md, layout, notebookFor) {
   for (const page of PAGES) {
     const srcPath = path.join(ROOT, page.src);
-    const markdown = readFileSync(srcPath, 'utf8');
+    const markdown = splitFrontMatter(readFileSync(srcPath, 'utf8')).body;
     const title = extractTitle(markdown, page.title);
     const env = {};
     const contentHtml = md.render(markdown, env);
@@ -367,6 +349,20 @@ function buildPages(md, layout, notebookFor) {
   }
 }
 
+function buildRedirects() {
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const href = depthPrefix(from) + to;
+    const html =
+      `<!doctype html>\n<meta charset="utf-8">\n<title>Moved</title>\n` +
+      `<link rel="canonical" href="${href}">\n<meta http-equiv="refresh" content="0; url=${href}">\n` +
+      `<p>This page moved to <a href="${href}">${href}</a>.</p>\n`;
+    const outPath = path.join(OUT, from);
+    mkdirSync(path.dirname(outPath), { recursive: true });
+    writeFileSync(outPath, html);
+    console.log('redirect', from, '->', to);
+  }
+}
+
 function main() {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -378,6 +374,7 @@ function main() {
   const md = buildMarkdownRenderer();
   const layout = readFileSync(path.join(__dirname, 'templates/layout.html'), 'utf8');
   buildPages(md, layout, notebookFor);
+  buildRedirects();
 
   console.log(`\nBuilt site into ${path.relative(ROOT, OUT)}/`);
 }

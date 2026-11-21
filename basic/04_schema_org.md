@@ -1,8 +1,12 @@
+---
+nav: schema.org & Bioschemas
+---
+
 # schema.org and Bioschemas
 
-The [RDF and linked data](../intro/tutorial.html) page mentioned in passing that [schema.org](https://schema.org/) markup on ordinary web pages is RDF-shaped data, in its section [RDF is more common than it looks](../intro/tutorial.html#rdf-is-more-common-than-it-looks). This page picks that thread up properly: what schema.org actually is, what Bioschemas adds for life sciences, and a worked example you can run right here.
+The [RDF and linked data](01_rdf.html) page mentioned in passing that [schema.org](https://schema.org/) markup on ordinary web pages is RDF-shaped data, in its section [RDF is more common than it looks](01_rdf.html#rdf-is-more-common-than-it-looks). This page picks that thread up properly: what schema.org actually is, what Bioschemas adds for life sciences, and a worked example you can run right here.
 
-If you haven't seen a triple, a subject, a predicate or an object before, read [RDF and linked data](../intro/tutorial.html) first - everything below assumes you know what those words mean.
+If you haven't seen a triple, a subject, a predicate or an object before, read [RDF and linked data](01_rdf.html) first - everything below assumes you know what those words mean.
 
 ## schema.org: one shared vocabulary for describing web pages
 
@@ -10,7 +14,7 @@ Every web page can, in principle, say what it's about in whatever words it likes
 
 [schema.org](https://schema.org/) is a shared vocabulary - a set of classes (called "types") and properties - that anyone can reuse for exactly this. It was started in 2011 by Google, Microsoft, Yahoo and Yandex, and is maintained today as an open, community-governed project. It defines types like `Dataset`, `Person`, `Organization`, `SoftwareApplication` and `Article`, and properties like `name`, `description`, `author`, `identifier` and `license` that those types can carry.
 
-Crucially for this site, schema.org's types and properties are real IRIs under the `https://schema.org/` namespace, exactly like `up:Protein` or `wd:Q316` were real IRIs in the [RDF and linked data](../intro/tutorial.html) examples. `schema:Dataset` is short for `<https://schema.org/Dataset>`, `schema:name` is short for `<https://schema.org/name>`, and so on - schema.org is just a very widely reused set of predicates and classes, nothing more exotic than that.
+Crucially for this site, schema.org's types and properties are real IRIs under the `https://schema.org/` namespace, exactly like `up:Protein` or `wd:Q316` were real IRIs in the [RDF and linked data](01_rdf.html) examples. `schema:Dataset` is short for `<https://schema.org/Dataset>`, `schema:name` is short for `<https://schema.org/name>`, and so on - schema.org is just a very widely reused set of predicates and classes, nothing more exotic than that.
 
 Pages usually publish this markup as **JSON-LD**, a JSON syntax for RDF, embedded in a `<script type="application/ld+json">` tag (often in the page's `<head>`). It can also be written as Microdata or RDFa attributes directly on the visible HTML, but JSON-LD is now the common, recommended way, because it sits next to the page's content instead of being woven into it. Search engines (and other tools) parse this markup to understand structured facts about the page - not just its text - which is what lets Google show a recipe's cook time, a product's price and star rating, or a dataset in [Google Dataset Search](https://datasetsearch.research.google.com/) as a "rich result" instead of a plain blue link.
 
@@ -55,7 +59,7 @@ None of this is new syntax once you know what a triple is - it's the exact same 
 - Every other key (`"name"`, `"description"`, `"url"`, `"identifier"`, `"creator"`, `"license"`) is a **predicate** under the `https://schema.org/` namespace (because of the `"@context"` at the top), and its value is the **object** of that triple.
 - A nested object, like the value of `"identifier"` or `"creator"`, is just another resource with its own `@type` and its own properties - an anonymous one here, with no `@id` of its own, which RDF calls a *blank node*.
 
-If you haven't seen JSON-LD as an RDF serialization before, [RDF formats](../intro/formats.html) covers the format itself in more depth; the mapping above is enough to follow the rest of this page.
+If you haven't seen JSON-LD as an RDF serialization before, [RDF formats](02_formats.html) covers the format itself in more depth; the mapping above is enough to follow the rest of this page.
 
 Written out as the plain RDF triples that JSON-LD block actually means, it looks like this - and because it's real data, you can run it the same way as every other example on this site:
 
@@ -106,6 +110,6 @@ If you maintain a page for a dataset, tool, or resource and want it to be found 
 
 ## What's next
 
-- [RDF and linked data](../intro/tutorial.html) - if any of "triple", "IRI" or "prefix" above wasn't already familiar.
-- [RDF formats](../intro/formats.html) - JSON-LD alongside Turtle and other ways to write the same triples down.
+- [RDF and linked data](01_rdf.html) - if any of "triple", "IRI" or "prefix" above wasn't already familiar.
+- [RDF formats](02_formats.html) - JSON-LD alongside Turtle and other ways to write the same triples down.
 - [UniProt: SPARQL and RDF](../UniProt/00_introduction.html) - the full RDF model behind the `P0A877` entry used above.

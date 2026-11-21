@@ -1,3 +1,7 @@
+---
+nav: Home
+---
+
 # SPARQL training
 
 This site teaches you how to query SIB (Swiss Institute of Bioinformatics) resources with SPARQL.
@@ -7,10 +11,10 @@ Every example query on these pages runs **directly in your browser**, using the 
 
 ## New to SPARQL?
 
-1. [RDF and linked data](intro/tutorial.html) - start here if you've never seen a "triple" before: what RDF is, why it exists, and the "I ❤️ ELIXIR" example built up step by step
-2. [RDF file formats](intro/formats.html) - the same triple written four ways (Turtle, N-Triples, RDF/XML, JSON-LD), so you recognise them as the same data
-3. [SPARQL basics](basic/tutorial.html) - the classic introductory tutorial (a small people-and-pets dataset) covering triple patterns, property paths, `OPTIONAL`/`FILTER`, aggregation, and federated queries
-4. [schema.org & Bioschemas](intro/schema_org.html) - how the same RDF ideas show up as structured data embedded in ordinary web pages, and how Bioschemas applies that to life-science resources
+1. [RDF and linked data](basic/01_rdf.html) - start here if you've never seen a "triple" before: what RDF is, why it exists, and the "I ❤️ ELIXIR" example built up step by step
+2. [RDF file formats](basic/02_formats.html) - the same triple written four ways (Turtle, N-Triples, RDF/XML, JSON-LD), so you recognise them as the same data
+3. [SPARQL basics](basic/03_sparql.html) - the classic introductory tutorial (a small people-and-pets dataset) covering triple patterns, property paths, `OPTIONAL`/`FILTER`, aggregation, and federated queries
+4. [schema.org & Bioschemas](basic/04_schema_org.html) - how the same RDF ideas show up as structured data embedded in ordinary web pages, and how Bioschemas applies that to life-science resources
 
 ## UniProt: SPARQL and RDF
 
@@ -36,16 +40,16 @@ The [Universal Protein Resource (UniProt)](https://www.uniprot.org/) is a compre
 
 [Rhea](https://www.rhea-db.org/) is an expert-curated resource of biochemical reactions, cross-referenced with UniProt, ChEBI, and other resources, queryable at [sparql.rhea-db.org/sparql](https://sparql.rhea-db.org/sparql).
 
-- [Metabolism tutorial](Rhea/rhea.html) - a hands-on walk through querying metabolism data across Rhea, UniProt, ChEBI and more
-- [Citations & cross-references](Rhea/citations-xrefs.html) - how Rhea reactions cite PubMed literature and cross-reference KEGG, MetaCyc and other reaction databases
+- [Metabolism tutorial](Rhea/01_rhea.html) - a hands-on walk through querying metabolism data across Rhea, UniProt, ChEBI and more
+- [Citations & cross-references](Rhea/02_citations_xrefs.html) - how Rhea reactions cite PubMed literature and cross-reference KEGG, MetaCyc and other reaction databases
 
 ## Tools & ecosystem
 
-- [Tools & ecosystem](tools/tools.html) - a live-generated list of SPARQL/RDF/semantic-web tools, queried straight from Wikidata
+- [Tools & ecosystem](basic/05_tools.html) - a live-generated list of SPARQL/RDF/semantic-web tools, queried straight from Wikidata
 
 ## Publishing your own data
 
-- [Tips and tricks: publishing your own RDF](intro/tips-and-tricks.html) - a practical checklist for turning your own life science dataset into RDF: identifiers, reusing vocabulary, content negotiation, SHACL shapes and common pitfalls
+- [Tips and tricks: publishing your own RDF](basic/06_tips_and_tricks.html) - a practical checklist for turning your own life science dataset into RDF: identifiers, reusing vocabulary, content negotiation, SHACL shapes and common pitfalls
 
 ## Source
 

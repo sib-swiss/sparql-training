@@ -1,3 +1,7 @@
+---
+nav: Replicon & genes
+---
+
 # Replicon and genes
 
 This page shows you basic information about **genes** that encode a protein, and the **replicon** (chromosome, plasmid, etc.) those genes sit on.

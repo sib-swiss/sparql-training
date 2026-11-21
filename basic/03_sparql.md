@@ -1,3 +1,7 @@
+---
+nav: SPARQL querying data
+---
+
 # SPARQL basics
 
 This is the classic introductory SPARQL tutorial from [SPARQL playground](https://github.com/calipho-sib/sparql-playground), SIB's original standalone training tool, brought over here so it runs the same way as the rest of this site: every query below runs directly in your browser, against one small example dataset you can see (and edit) right in the page.

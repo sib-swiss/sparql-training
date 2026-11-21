@@ -9,13 +9,15 @@ notebook export all agree on it.
 ## Repository layout
 
 - `index.md` - the home page.
-- `basic/` - the "SPARQL basics" tutorial (`tutorial.md`), plus the plain
-  Turtle files behind its example dataset (`ontology.ttl`, `resource.ttl`) and
-  its SHACL shape (`shapes.ttl`). See `basic/README.md`.
+- `basic/` - the basics: RDF, RDF formats, the "SPARQL basics" tutorial
+  (`03_sparql.md`), schema.org, tools and publishing tips, plus the plain
+  Turtle files behind the SPARQL basics example dataset (`ontology.ttl`,
+  `resource.ttl`) and its SHACL shape (`shapes.ttl`). See `basic/README.md`.
 - `UniProt/` - one file per topic (`00_introduction.md`,
   `01_basic_information.md`, ...), each a self-contained mini tutorial built
   from queries in [sparql-examples](https://github.com/sib-swiss/sparql-examples).
-- `Rhea/rhea.md` - the metabolism/federated-query tutorial.
+- `Rhea/` - the metabolism/federated-query tutorial (`01_rhea.md`) and
+  citations and cross-references (`02_citations_xrefs.md`).
 - `site/` - everything that turns the Markdown above into `_site/`
   (details below).
 - `TODO.md` - a plain checkbox task list (`[]` / `[x]`); when a task
@@ -90,24 +92,35 @@ means for the dataset shown alongside it.
 
 ## Adding a new page
 
-1. Write the Markdown file wherever it belongs (existing directory, or a new
-   top-level one if it's a genuinely new section - follow the
-   `basic/README.md` + tutorial-file pattern if so).
-2. Register it in **`site/build.mjs`**'s `PAGES` array: just `src` (the
-   Markdown path), `title` (nav label), and optionally `group` (pages sharing
-   a `group` collapse into one nav dropdown, in the order they first appear
-   in `PAGES`). The built HTML path (`out`) is derived from `src`
-   automatically (swap `.md` for `.html`); only set it explicitly if a page
-   genuinely needs a different one. **`PAGES` order is nav order** -
-   put a prerequisite page before the pages that assume it.
-3. That's it - `site/verify-examples.mjs` and `site/export-notebooks.mjs`
-   both run automatically over this same `PAGES` list (via `import { PAGES }
+There is no list of pages to update. The build finds them from the directory
+structure (see `site/lib/pages.mjs`):
+
+1. Put the Markdown file in the top-level directory it belongs to. Each
+   top-level directory is one nav dropdown, and its pages are shown in file
+   name order, so name the file with a number prefix (`03_sparql.md`) to put
+   a prerequisite page before the pages that assume it. Every `*.md` file
+   except `README.md` becomes a page. The built HTML path is the same path
+   with `.html` instead of `.md`.
+2. Start the file with front matter giving its short nav label:
+
+   ```
+   ---
+   nav: Taxonomy
+   ---
+   ```
+
+   Without it the page's first `# heading` is used.
+3. For a new top-level directory, add a `README.md` whose front matter names
+   the dropdown and places it among the others (`nav: Basics`, `order: 1`).
+   Without one the dropdown is named after the directory and comes last.
+4. That's it - `site/verify-examples.mjs` and `site/export-notebooks.mjs`
+   both run automatically over the same `PAGES` list (via `import { PAGES }
    from './build.mjs'`), so there's no second list to keep in sync. A page
    with no `fixture=`/`live=` blocks (a pure-prose intro, or one with only
    `reference=` blocks) is harmless to include in both: the verifier finds
    nothing to run, and the notebook exporter silently gives it no notebook
    link, which is correct, not a bug to fix.
-4. A page can ship a sibling `assets/` folder (images etc.) referenced with a
+5. A page can ship a sibling `assets/` folder (images etc.) referenced with a
    relative path from its Markdown (see `basic/assets/`) - the build
    copies it next to the built page automatically; no registration needed.
 

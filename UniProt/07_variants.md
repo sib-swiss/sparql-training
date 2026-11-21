@@ -1,3 +1,7 @@
+---
+nav: Natural variants
+---
+
 # Natural variants
 
 UniProt records naturally occurring sequence variation &mdash; differences between individuals, disease-associated mutations, polymorphisms &mdash; as `up:Natural_Variant_Annotation` resources attached to a protein via `up:annotation`. Each one carries a free-text `rdfs:comment` describing the variant, and, where known, the exact sequence position and amino acid substitution involved.

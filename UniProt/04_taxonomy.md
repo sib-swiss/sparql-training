@@ -1,3 +1,7 @@
+---
+nav: Taxonomy
+---
+
 # Taxonomy
 
 This page shows you how taxonomy data is represented in UniProt.

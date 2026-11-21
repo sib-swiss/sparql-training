@@ -7,13 +7,13 @@
 // NOT watch the whole repo root: that would include `_site/` itself, and a
 // build script that watches its own output directory rebuilds forever.
 import { spawn } from 'node:child_process';
+import { findSections } from './lib/pages.mjs';
 
+// The page directories are found the same way the build finds them. A new
+// directory needs a restart of `npm run watch` to be picked up.
 const WATCHED_PATHS = [
   'index.md',
-  'basic',
-  'UniProt',
-  'Rhea',
-  'intro',
+  ...findSections('.').map((section) => section.dir),
   'site/build.mjs',
   'site/lib',
   'site/templates',

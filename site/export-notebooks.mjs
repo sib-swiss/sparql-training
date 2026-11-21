@@ -8,6 +8,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseMarkdownSegments, isAskQuery } from './lib/blocks.mjs';
+import { splitFrontMatter } from './lib/pages.mjs';
 
 function pyIdent(id) {
   let s = id.replace(/[^A-Za-z0-9_]/g, '_');
@@ -151,7 +152,7 @@ export function exportNotebooks(pages, rootDir, outDir) {
   const notebookFor = new Map();
 
   for (const page of pages) {
-    const markdown = readFileSync(path.join(rootDir, page.src), 'utf8');
+    const markdown = splitFrontMatter(readFileSync(path.join(rootDir, page.src), 'utf8')).body;
     const segments = parseMarkdownSegments(markdown);
     const hasFixtures = segments.some((s) => s.type === 'fence' && (s.attrs.fixture || s.attrs.live));
 

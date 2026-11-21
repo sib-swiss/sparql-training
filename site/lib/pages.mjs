@@ -1,0 +1,75 @@
+// Finds the pages of the site from the directory structure, so a new page
+// only has to be dropped into a directory:
+//
+// - `index.md` at the root is the home page, always first.
+// - Every other top-level directory holding markdown is one nav dropdown.
+//   Its pages are the `*.md` files in it (not `README.md`), in file name
+//   order, so prefix them with `01_`, `02_` ... to set the order.
+// - The directory's `README.md` names the dropdown and places it among the
+//   others, with front matter like `nav: Basics` and `order: 1`. Without it
+//   the dropdown is named after the directory and comes last.
+// - A page's own front matter `nav: ...` is its short title in the nav. Without
+//   it the page's first `# heading` is used.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+
+const SKIPPED_DIRECTORIES = new Set(['node_modules', 'site']);
+const README = 'README.md';
+const HOME = 'index.md';
+
+// A leading `---` block of plain `key: value` lines. Returns the values and
+// the markdown after the block.
+export function splitFrontMatter(markdown) {
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  if (!match) return { data: {}, body: markdown };
+  const data = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const pair = line.match(/^([\w-]+):\s*(.*)$/);
+    if (pair) data[pair[1]] = pair[2].trim();
+  }
+  return { data, body: markdown.slice(match[0].length).replace(/^\r?\n/, '') };
+}
+
+function readFrontMatter(file) {
+  return splitFrontMatter(readFileSync(file, 'utf8'));
+}
+
+function firstHeading(markdown) {
+  const match = markdown.match(/^#\s+(.+)$/m);
+  return match ? match[1].trim() : null;
+}
+
+function page(root, src, group) {
+  const { data, body } = readFrontMatter(path.join(root, src));
+  const title = data.nav || firstHeading(body) || path.basename(src, '.md');
+  return { src, out: src.replace(/\.md$/, '.html'), title, ...(group ? { group } : {}) };
+}
+
+// The top-level directories with pages, as { dir, group, order }, in nav order.
+export function findSections(root) {
+  const sections = [];
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_')) continue;
+    if (SKIPPED_DIRECTORIES.has(entry.name)) continue;
+    const dir = path.join(root, entry.name);
+    const hasPages = readdirSync(dir).some((name) => name.endsWith('.md') && name !== README);
+    if (!hasPages) continue;
+    const readme = path.join(dir, README);
+    const data = existsSync(readme) ? readFrontMatter(readme).data : {};
+    const order = data.order === undefined ? Infinity : Number(data.order);
+    sections.push({ dir: entry.name, group: data.nav || entry.name, order });
+  }
+  return sections.sort((a, b) => a.order - b.order || a.dir.localeCompare(b.dir));
+}
+
+export function findPages(root) {
+  const pages = [];
+  if (existsSync(path.join(root, HOME))) pages.push(page(root, HOME));
+  for (const { dir, group } of findSections(root)) {
+    const files = readdirSync(path.join(root, dir))
+      .filter((name) => name.endsWith('.md') && name !== README)
+      .sort();
+    for (const name of files) pages.push(page(root, `${dir}/${name}`, group));
+  }
+  return pages;
+}

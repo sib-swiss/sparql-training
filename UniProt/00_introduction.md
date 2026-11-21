@@ -1,3 +1,7 @@
+---
+nav: Introduction
+---
+
 # Introduction
 
 This series of pages shows you how UniProt's RDF data model works and how to query it with SPARQL.

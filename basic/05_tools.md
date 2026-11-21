@@ -1,3 +1,7 @@
+---
+nav: Tools & ecosystem
+---
+
 # SPARQL and RDF tools
 
 Every other page on this site teaches you to write queries. This one asks a different question: what software actually implements all this - the triple stores, query engines, RDF libraries, validators and visualizers you'd reach for once you're building something real?
@@ -44,7 +48,7 @@ A few of these tools aren't abstract entries in a list - this site runs on them:
 
 - [Comunica](https://comunica.dev/) is the SPARQL engine running in your browser right now, executing every `live=` and `fixture=` query block on this whole site, including the one above.
 - [N3.js](https://github.com/rdfjs/N3.js) parses every Turtle fixture you've clicked "Run query" on.
-- The SHACL shape in [`basic/shapes.ttl`](../basic/shapes.ttl) describes what valid data looks like for the basics tutorial's dataset, checked with Apache Jena's `shacl` command-line tool - the same kind of validator you'll find several of in the list above.
+- The SHACL shape in [`basic/shapes.ttl`](https://github.com/sib-swiss/sparql-training/blob/master/basic/shapes.ttl) describes what valid data looks like for the basics tutorial's dataset, checked with Apache Jena's `shacl` command-line tool - the same kind of validator you'll find several of in the list above.
 
 ```note
 None of that is special-cased. They're ordinary members of the same ecosystem the query above is listing.

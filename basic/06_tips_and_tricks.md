@@ -1,8 +1,12 @@
+---
+nav: Tips and tricks: publishing your own RDF
+---
+
 # Tips and tricks: publishing your own RDF resource
 
-So you've read [what RDF is](../intro/tutorial.html) and worked through [SPARQL basics](../basic/tutorial.html), and now you have a dataset of your own - proteins, samples, variants, whatever your lab produces - that you want to publish as RDF instead of (or alongside) a CSV file or a bespoke database. This page is the practical checklist for that: the decisions to make, in a sensible order, and the mistakes people commonly make along the way.
+So you've read [what RDF is](01_rdf.html) and worked through [SPARQL basics](03_sparql.html), and now you have a dataset of your own - proteins, samples, variants, whatever your lab produces - that you want to publish as RDF instead of (or alongside) a CSV file or a bespoke database. This page is the practical checklist for that: the decisions to make, in a sensible order, and the mistakes people commonly make along the way.
 
-It isn't more theory. For the "why" behind any of this, the [RDF and linked data](../intro/tutorial.html) page already covers it. This page is "what do I actually do."
+It isn't more theory. For the "why" behind any of this, the [RDF and linked data](01_rdf.html) page already covers it. This page is "what do I actually do."
 
 ## 1. Choose your identifiers before you write a single triple
 
@@ -71,7 +75,7 @@ A person clicking your identifier in a browser wants an HTML page. A script dere
 
 You've already seen this in action twice on this site:
 
-- The [intro tutorial](../intro/tutorial.html#building-i-elixir-as-a-real-rdf-triple) uses `orcid.org` researcher identifiers as an example subject - `orcid.org` itself content-negotiates, so fetching an ORCID with `Accept: text/turtle` gets you Turtle, while a plain browser visit gets an HTML profile page.
+- The [intro tutorial](01_rdf.html#building-i-elixir-as-a-real-rdf-triple) uses `orcid.org` researcher identifiers as an example subject - `orcid.org` itself content-negotiates, so fetching an ORCID with `Accept: text/turtle` gets you Turtle, while a plain browser visit gets an HTML profile page.
 - This site's own `basic/ontology.ttl` and `basic/resource.ttl` are dereferenceable the same way, at `https://purl.expasy.org/sparql-examples/training/ontology` and `.../resource`: `Accept: text/turtle` gets you the raw Turtle file, anything else redirects to this site's own tutorial page.
 
 A PURL-style redirector is a real, working implementation of exactly this pattern. SIB's own [PURL service](https://purl.expasy.org) is built on Apache's `mod_rewrite`: a `.htaccess` rule inspects the incoming `Accept` header and redirects to a Turtle file, an RDF/XML file, or a JSON-LD file if the client asked for RDF, and to a normal HTML page otherwise. You don't need to build this yourself from scratch - if you publish through a PURL or [w3id.org](https://w3id.org/), content negotiation is part of what the redirector already gives you. If you're serving files yourself, the same `Accept`-header logic works on any web server that can inspect request headers, Apache or otherwise.
@@ -82,7 +86,7 @@ Practically: publish your data as plain Turtle (and RDF/XML and/or JSON-LD if yo
 
 Once your data has a URI, a vocabulary and an HTML/RDF split, tell people what "valid" looks like. A [SHACL](https://www.w3.org/TR/shacl/) shapes graph does this: it's itself just RDF, describing constraints like "every `dbo:Person` must have exactly one `dbp:name`" or "every `tto:weight` value must be a non-negative decimal."
 
-This site has a real, worked SHACL example for the `basic/` tutorial dataset, in [`basic/shapes.ttl`](https://github.com/sib-swiss/sparql-training/blob/master/basic/shapes.ttl) - reproduced on the [SPARQL basics page](../basic/tutorial.html#data-shape-shacl) with a diagram. It defines a base `ex:CreatureShape` that every person and animal shares (a `tto:sex` with exactly one value, from a fixed set), and builds `ex:PersonShape`, `ex:AnimalShape`, `ex:CatShape` and friends on top of it with `sh:node`, the SHACL way of reusing one shape from another. It's small enough to read start to finish in a few minutes, and it's validated clean against the real tutorial data with Apache Jena's `shacl` command-line tool - the same way you'd validate your own data against your own shape:
+This site has a real, worked SHACL example for the `basic/` tutorial dataset, in [`basic/shapes.ttl`](https://github.com/sib-swiss/sparql-training/blob/master/basic/shapes.ttl) - reproduced on the [SPARQL basics page](03_sparql.html#data-shape-shacl) with a diagram. It defines a base `ex:CreatureShape` that every person and animal shares (a `tto:sex` with exactly one value, from a fixed set), and builds `ex:PersonShape`, `ex:AnimalShape`, `ex:CatShape` and friends on top of it with `sh:node`, the SHACL way of reusing one shape from another. It's small enough to read start to finish in a few minutes, and it's validated clean against the real tutorial data with Apache Jena's `shacl` command-line tool - the same way you'd validate your own data against your own shape:
 
 ```sh
 shacl validate --shapes your-shapes.ttl --data your-data.ttl

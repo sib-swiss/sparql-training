@@ -1,3 +1,7 @@
+---
+nav: Basic information
+---
+
 # Basic information
 
 This page shows you basic information stored on every UniProtKB entry: identifier, entry name, status, dates and versions.

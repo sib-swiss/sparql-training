@@ -1,8 +1,12 @@
+---
+nav: Metabolism & Rhea
+---
+
 # Metabolism & Rhea
 
 UniProt cross-references the chemical reactions an enzyme catalyzes to [Rhea](https://www.rhea-db.org/), and classifies enzymes with [EC (Enzyme Commission) numbers](https://iubmb.qmul.ac.uk/enzyme/index.html). This page shows how to query that from the UniProt side - starting at a protein and reaching into Rhea and the enzyme classification hierarchy - plus how UniProt links a protein to the biological pathway(s) it's part of.
 
-For queries that start on the *Rhea* side instead (reactions, chemical participants, cross-species comparisons), see the [Rhea metabolism tutorial](../Rhea/rhea.html).
+For queries that start on the *Rhea* side instead (reactions, chemical participants, cross-species comparisons), see the [Rhea metabolism tutorial](../Rhea/01_rhea.html).
 
 ## Catalytic activity, with its supporting evidence
 

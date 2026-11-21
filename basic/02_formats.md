@@ -1,6 +1,10 @@
+---
+nav: RDF file formats
+---
+
 # RDF file formats: same triples, different clothes
 
-The [previous page](tutorial.html) built one triple - "I love ELIXIR" - out of three IRIs, then wrote it out in Turtle with `@prefix` shortcuts. That was one way of writing that triple down on disk or over the network. It's not the only way, and it's worth seeing the others before you go any further, so that when you meet an RDF/XML file in the wild (UniProt hands you one of these by default if you don't ask otherwise) you recognise it for what it is, instead of mistaking it for something unrelated to what you just learned.
+The [previous page](01_rdf.html) built one triple - "I love ELIXIR" - out of three IRIs, then wrote it out in Turtle with `@prefix` shortcuts. That was one way of writing that triple down on disk or over the network. It's not the only way, and it's worth seeing the others before you go any further, so that when you meet an RDF/XML file in the wild (UniProt hands you one of these by default if you don't ask otherwise) you recognise it for what it is, instead of mistaking it for something unrelated to what you just learned.
 
 ## One model, several syntaxes
 
@@ -95,5 +99,5 @@ This site sticks to Turtle for every example after this page, for the same reaso
 
 ## What's next
 
-1. [SPARQL basics](../basic/tutorial.html) - the classic introductory tutorial, with a small people-and-pets dataset, covering the actual query syntax: triple patterns, `OPTIONAL`/`FILTER`, property paths, and aggregation.
+1. [SPARQL basics](03_sparql.html) - the classic introductory tutorial, with a small people-and-pets dataset, covering the actual query syntax: triple patterns, `OPTIONAL`/`FILTER`, property paths, and aggregation.
 2. [UniProt: SPARQL and RDF](../UniProt/00_introduction.html) - a real resource that serves its data as RDF/XML by default, among other formats.

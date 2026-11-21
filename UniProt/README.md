@@ -1,3 +1,8 @@
+---
+nav: UniProt
+order: 2
+---
+
 # UniProt: SPARQL and RDF tutorials
 
 The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data. This data is available as RDF and queryable with SPARQL.

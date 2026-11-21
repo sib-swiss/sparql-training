@@ -1,3 +1,7 @@
+---
+nav: Cross-references
+---
+
 # Cross-references to external databases
 
 UniProtKB entries link out to dozens of other databases - structure archives, sequence archives, other protein-clustering resources, and more. Every cross-reference uses the same basic shape: the protein has an `rdfs:seeAlso` link to a resource representing the cross-reference, and that resource is typed with `up:database` to say which external database it points into. Some databases attach extra structured detail on top of that basic link, as you'll see below with PDB's chain mapping.

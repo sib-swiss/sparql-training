@@ -1,6 +1,10 @@
+---
+nav: RDF & linked data
+---
+
 # What is RDF and linked data?
 
-Before you write a single SPARQL query, it helps to know what you're actually querying. This page is the missing first step before the [SPARQL basics](../basic/tutorial.html) tutorial - it doesn't teach any query syntax at all, just what RDF is, what a "triple" is, and why bioinformatics resources like UniProt and Rhea publish their data this way in the first place. If you already know what a triple is, skip straight to [SPARQL basics](../basic/tutorial.html).
+Before you write a single SPARQL query, it helps to know what you're actually querying. This page is the missing first step before the [SPARQL basics](03_sparql.html) tutorial - it doesn't teach any query syntax at all, just what RDF is, what a "triple" is, and why bioinformatics resources like UniProt and Rhea publish their data this way in the first place. If you already know what a triple is, skip straight to [SPARQL basics](03_sparql.html).
 
 The example below is adapted from a talk given to the ELIXIR track at ECCB, *"Bottom up interoperability using semantics in ELIXIR resources"*
 
@@ -8,7 +12,7 @@ The example below is adapted from a talk given to the ELIXIR track at ECCB, *"Bo
 
 Every bioinformatics resource historically invented its own thing: its own file format, its own parser, its own database schema, its own loading pipeline - just to make its own data queryable by users. To get UniProt data one had to build such a pipeline, for Bgee another, and if you're building a new resource, you're expected to build a third, for your own. Each of those "parse, parse, parse" steps costs real engineering time and money, and at the end of it you have a database that only speaks its own private schema.
 
-RDF (the Resource Description Framework) is the boring, simple fix for this: instead of everyone inventing their own schema, everyone represents their data as the same kind of thing - a graph made of very small, simple statements, described below. Once two resources are both RDF, you can query them *together*, live, over the network, with SPARQL's `SERVICE` keyword (the [Rhea metabolism tutorial](../Rhea/rhea.html) has real examples of this) - without ever copying either resource's data into some new central warehouse. That's the payoff: one generic format, plus federated SPARQL, instead of yet another bespoke integration project for every pair of resources that want to talk to each other.
+RDF (the Resource Description Framework) is the boring, simple fix for this: instead of everyone inventing their own schema, everyone represents their data as the same kind of thing - a graph made of very small, simple statements, described below. Once two resources are both RDF, you can query them *together*, live, over the network, with SPARQL's `SERVICE` keyword (the [Rhea metabolism tutorial](../Rhea/01_rhea.html) has real examples of this) - without ever copying either resource's data into some new central warehouse. That's the payoff: one generic format, plus federated SPARQL, instead of yet another bespoke integration project for every pair of resources that want to talk to each other.
 
 ## The smallest possible RDF statement: a triple
 
@@ -39,7 +43,7 @@ Put together, with a period to end the statement (exactly the way a sentence end
 Read literally: *the thing identified by that ORCID* stands in *the relationship identified by that Wikidata item* to *the thing identified by that ROR ID*. In other words: "I ❤️ ELIXIR" - except every single part of it is a real, resolvable identifier, minted by three completely independent registries (a researcher-ID registry, a general-knowledge database, and an organisation registry) that don't know about each other and didn't have to agree on anything in advance.
 
 ```note
-RDF written out like this - full IRIs in angle brackets, one triple per line - is itself a real, named format: [N-Triples](formats.html#n-triples---turtle-with-no-shortcuts-at-all). The [next page](formats.html) covers it, and the other common ways to write RDF down, properly.
+RDF written out like this - full IRIs in angle brackets, one triple per line - is itself a real, named format: [N-Triples](02_formats.html#n-triples---turtle-with-no-shortcuts-at-all). The [next page](02_formats.html) covers it, and the other common ways to write RDF down, properly.
 ```
 
 ## Prefixes: the same triple, easier to read and write
@@ -68,7 +72,7 @@ SELECT ?person ?organisation WHERE {
 }
 ```
 
-`?person` and `?organisation` are variables - SPARQL fills them in with whatever matches the fixed part of the pattern (here, the predicate `wd:Q316`, "love"). With only one triple in the graph, there's only one possible answer, but this is exactly the same mechanism the [SPARQL basics](../basic/tutorial.html) tutorial builds on with a bigger dataset.
+`?person` and `?organisation` are variables - SPARQL fills them in with whatever matches the fixed part of the pattern (here, the predicate `wd:Q316`, "love"). With only one triple in the graph, there's only one possible answer, but this is exactly the same mechanism the [SPARQL basics](03_sparql.html) tutorial builds on with a bigger dataset.
 
 ## Why use someone else's identifier instead of just a string?
 
@@ -155,6 +159,6 @@ RDF and SPARQL aren't an academic exercise here: a long list of ELIXIR and [SIB 
 
 Now that you know what a triple is, why RDF exists, and what "linked data" means in practice, you're ready for:
 
-1. [SPARQL basics](../basic/tutorial.html) - the classic introductory tutorial, with a small people-and-pets dataset, covering the actual query syntax: triple patterns, `OPTIONAL`/`FILTER`, property paths, and aggregation.
+1. [SPARQL basics](03_sparql.html) - the classic introductory tutorial, with a small people-and-pets dataset, covering the actual query syntax: triple patterns, `OPTIONAL`/`FILTER`, property paths, and aggregation.
 2. [UniProt: SPARQL and RDF](../UniProt/00_introduction.html) - the same ideas applied to a real, large-scale bioinformatics resource.
-3. [Rhea: metabolism tutorial](../Rhea/rhea.html) - including federated queries across several of the real resources listed above.
+3. [Rhea: metabolism tutorial](../Rhea/01_rhea.html) - including federated queries across several of the real resources listed above.

@@ -1,3 +1,7 @@
+---
+nav: Transporters
+---
+
 # Transporter proteins
 
 This page shows you how to find **transporter proteins** &mdash; enzymes that move a compound across a membrane rather than converting it into something else &mdash; using the Rhea reaction data cross-referenced from UniProt.

@@ -1,3 +1,7 @@
+---
+nav: Chemistry
+---
+
 # Chemistry: ligands, cofactors, PTMs & catalytic activity
 
 UniProt annotates a lot of chemistry directly on a protein entry: the ligands and cofactors bound at specific sites (cross-referenced to [ChEBI](https://www.ebi.ac.uk/chebi/)), post-translational modifications (PTMs) like phosphorylation, and the catalytic activity of enzymes (linked to [Rhea](https://www.rhea-db.org/) reactions and EC numbers). For some questions, UniProt also federates out with a live SPARQL `SERVICE` call to other public endpoints - this page ends with a chemical substructure similarity search against [IDSM/Sachem](https://idsm.elixir-czech.cz/), finding proteins that bind something structurally similar to a given molecule (kept as a reference example rather than runnable, for reasons explained there).
@@ -225,7 +229,7 @@ WHERE {
 ORDER BY DESC(?ligandSimilarityScore)
 ```
 
-The `sachem:cutoff`, `sachem:similarityRadius` and `sachem:tautomerMode` parameters control how strict the "similar to" match is. `SERVICE idsm:chebi` (a shorthand for this same endpoint) also appears in the [Rhea metabolism tutorial](../Rhea/rhea.html#q30-retrieve-the-rhea-reactions-that-involve-cholesterol-or-cholesterol-derivatives) on this site, searching Rhea reactions instead of UniProt binding sites - same reasoning applies there.
+The `sachem:cutoff`, `sachem:similarityRadius` and `sachem:tautomerMode` parameters control how strict the "similar to" match is. `SERVICE idsm:chebi` (a shorthand for this same endpoint) also appears in the [Rhea metabolism tutorial](../Rhea/01_rhea.html#q30-retrieve-the-rhea-reactions-that-involve-cholesterol-or-cholesterol-derivatives) on this site, searching Rhea reactions instead of UniProt binding sites - same reasoning applies there.
 
 ## Active site chemistry
 

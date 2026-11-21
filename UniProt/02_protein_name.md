@@ -1,3 +1,7 @@
+---
+nav: Protein names
+---
+
 # UniProt protein names
 
 This page shows you basic information about **protein names**.

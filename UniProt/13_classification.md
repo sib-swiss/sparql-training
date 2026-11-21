@@ -1,3 +1,7 @@
+---
+nav: GO terms & keywords
+---
+
 # GO terms & keywords
 
 UniProt classifies proteins two ways with the same predicate, `up:classifiedWith`: against [Gene Ontology (GO)](https://geneontology.org/) terms, and against UniProt's own controlled-vocabulary [keywords](https://www.uniprot.org/keywords/). Both kinds of term end up as objects of the very same triple pattern, so queries that only want one or the other need to filter by which namespace the term's IRI belongs to &mdash; GO terms live under `http://purl.obolibrary.org/obo/GO_`, UniProt keywords under `http://purl.uniprot.org/keywords/`. Or that GO terms are [owl classes](http://www.w3.org/2002/07/owl#Class) and Keywords a `up:Concept`.

@@ -1,8 +1,12 @@
+---
+nav: Citations & cross-references
+---
+
 # Rhea citations and cross-references
 
 Every Rhea reaction can point outward in two different ways: a **citation**, a PubMed reference backing the reaction, and a **cross-reference**, a link to the equivalent reaction in another database such as KEGG, MetaCyc or MACiE. This page covers both.
 
-Unlike the [metabolism tutorial](rhea.html), almost none of this needs `SERVICE`. Citations and cross-references live directly on the reaction data in the Rhea endpoint itself, so every query below runs against a small fixture built just for this page - no federation required.
+Unlike the [metabolism tutorial](01_rhea.html), almost none of this needs `SERVICE`. Citations and cross-references live directly on the reaction data in the Rhea endpoint itself, so every query below runs against a small fixture built just for this page - no federation required.
 
 ## Citations
 

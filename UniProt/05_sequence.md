@@ -1,3 +1,7 @@
+---
+nav: Sequence & isoforms
+---
+
 # Sequences & isoforms
 
 This page shows you how UniProtKB stores **protein sequences** and their **isoforms**. These queries are adapted from the [SIB SPARQL examples](https://github.com/sib-swiss/sparql-examples) collection for UniProt.

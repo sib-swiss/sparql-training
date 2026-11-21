@@ -1,3 +1,7 @@
+---
+nav: Domains & topology
+---
+
 # Domains and topology
 
 This page shows you how UniProt records **protein domains**, sequence **regions** (zinc fingers, coiled-coils, transmembrane segments), and **membrane topology**.

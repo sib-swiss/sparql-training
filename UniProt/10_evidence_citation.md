@@ -1,3 +1,7 @@
+---
+nav: Evidence & citations
+---
+
 # Evidence & citations
 
 Every UniProt annotation can be backed by **evidence**: a statement that says *why* the annotation is trusted - usually a literature citation, sometimes a curator's own judgement, sometimes an automated pipeline. This page shows how that evidence is modeled in RDF, and how to query it.
