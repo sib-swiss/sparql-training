@@ -532,6 +532,18 @@ th { background: var(--code-bg); }
   }
 }
 
+.sparql-graph-node-image {
+  rect {
+    fill: #fff;
+    stroke: var(--muted);
+    stroke-width: 1px;
+  }
+
+  image {
+    image-rendering: pixelated;
+  }
+}
+
 .sparql-graph-node-source-wikidata {
   circle {
     fill: var(--wikidata-fg);
