@@ -4,20 +4,33 @@ nav: Components & parts
 
 # SwissLipids: the components of a lipid
 
-The [previous page](01_chemistry.md) covered what every SwissLipids lipid has: names, structures and pictures. A lipid like a triacylglycerol is more than its name, though. It is made of parts. Each fatty acid chain is one part, and SwissLipids records each one as a node of its own.
+The [previous page](01_chemistry.md) covered the basics of the SwissLipids entry: names, structures and pictures.
 
-A lipid links to its parts with `SLM:hasPart`. Each part says:
+A lipid like a [triacylglycerol](https://swisslipids.org/#/entity/SLM:000000400/) is more than its name, though.
+It is made of parts.
+Each fatty acid chain is one part, and SwissLipids records each one as a node of its own.
 
-- `SLM:position`, where it sits on the lipid. For a triacylglycerol that is `SLM:sn1`, `SLM:sn2` or `SLM:sn3`. When the position is not fully known, it is one of the `SLM:could_be_at_...` classes. For example `SLM:could_be_at_sn1_sn3` means the chain is at sn1 or sn3.
-- `SLM:chainId`, the slot of this chain in the abbreviation. The chain written first is number 1.
+A lipid links to its parts with `SLM:hasPart`.
+Each part says:
+
+- `SLM:position`, where it sits on the lipid.
+  For a triacylglycerol that is `SLM:sn1`, `SLM:sn2` or `SLM:sn3`.
+  When the position is not fully known, it is one of the `SLM:could_be_at_...` classes.
+  For example `SLM:could_be_at_sn1_sn3` means the chain is at sn1 or sn3.
+- `SLM:chainId`, the slot of this chain in the abbreviation.
+  The chain written first is number 1.
 - `SLM:carbons` and `SLM:doubleBonds`, the size and unsaturation of the chain.
 - `SLM:doubleBondAt`, the position and cis (Z) or trans (E) form of a double bond, when it is known.
-- `SLM:derivedFrom`, the fatty acid the chain comes from, as a ChEBI class. When a fatty acid has no ChEBI class yet, it points to the SwissLipids entry of that fatty acid instead.
+- `SLM:derivedFrom`, the fatty acid the chain comes from, as a ChEBI class.
+  When a fatty acid has no ChEBI class yet, it points to the SwissLipids entry of that fatty acid instead.
 - `rdfs:subClassOf`, the chain class that matches the carbons and double bonds, like `SLM:16C0DB` for 16:0.
 
 ## One structural subspecies and two of its isomers
 
-The fixture below holds three real triacylglycerols. `SLM:000361187` is TG(12:0/16:0/18:1), a structural subspecies. The other two are isomeric subspecies under it: TG(12:0/16:0/18:1(9Z)) and TG(18:1(9Z)/16:0/12:0). The chain classes they use are in the same fixture.
+The example below holds three real triacylglycerols.
+[SLM:000361187](https://swisslipids.org/#/entity/SLM:000361187) is TG(12:0/16:0/18:1), a structural subspecies.
+The other two are isomeric subspecies under it: [TG(12:0/16:0/18:1(9Z))](https://swisslipids.org/#/entity/SLM:000131695/) and [TG(18:1(9Z)/16:0/12:0)](https://swisslipids.org/#/entity/SLM:000131756/).
+The chain classes they use are in the same fixture.
 
 ```turtle fixture=swisslipids-parts title="Parts of TG(12:0/16:0/18:1) and two of its isomers"
 @base <https://swisslipids.org/rdf/> .
@@ -142,11 +155,14 @@ SLM:18C1DB_9Z a owl:Class ;
   skos:altLabel "18:1(9Z)" .
 ```
 
-A part IRI is the lipid IRI with a fragment made of the ChEBI identifier of the fatty acid and the position, like `<SLM_000361187#chebi78119_at_could_be_at_sn1_sn3>`. That keeps the parts of one lipid apart, but you do not need to build these IRIs yourself. The queries below find the parts through `SLM:hasPart`.
+A part IRI is the lipid IRI with a fragment made of the ChEBI identifier of the fatty acid and the position, like `<SLM_000361187#chebi78119_at_could_be_at_sn1_sn3>`.
+That keeps the parts of one lipid apart, but you do not need to build these IRIs yourself.
+The queries below find the parts through `SLM:hasPart`.
 
 ## The chains of one lipid
 
-The part is a node of its own, so you can ask about it. This query lists the chains of the structural subspecies in the order they appear in its abbreviation.
+The part is a node of its own, so you can ask about it.
+This query lists the chains of the structural subspecies in the order they appear in its abbreviation.
 
 ```sparql fixture=swisslipids-parts
 PREFIX SLM: <https://swisslipids.org/rdf/SLM_>
@@ -164,11 +180,16 @@ WHERE {
 ORDER BY ?chainId
 ```
 
-The 16:0 chain is at `SLM:sn2`, but the 12:0 and 18:1 chains are at `SLM:could_be_at_sn1_sn3`. A structural subspecies of a triacylglycerol knows which chain is in the middle, but it does not tell the two ends apart.
+The 16:0 chain is at `SLM:sn2`, but the 12:0 and 18:1 chains are at `SLM:could_be_at_sn1_sn3`.
+A structural subspecies of a triacylglycerol knows which chain is in the middle, but it does not tell the two ends apart.
 
 ## Where did the 12:0 chain go?
 
-The two isomeric subspecies settle that question, each in a different way. In TG(12:0/16:0/18:1(9Z)) the 12:0 chain is at sn1. In TG(18:1(9Z)/16:0/12:0) it is at sn3. Both are subclasses of the same structural subspecies, because at that level they look the same. The query below follows the 12:0 chain through all three lipids.
+The two isomeric subspecies answer that question, each in a different way.
+In TG(12:0/16:0/18:1(9Z)) the 12:0 chain is at sn1.
+In TG(18:1(9Z)/16:0/12:0) it is at sn3.
+Both are subclasses of the same structural subspecies, because at that level they look the same.
+The query below follows the 12:0 chain through all three lipids.
 
 ```sparql fixture=swisslipids-parts
 PREFIX SLM: <https://swisslipids.org/rdf/SLM_>
@@ -188,9 +209,12 @@ ORDER BY ?abbreviation
 
 ## Chain classes have a hierarchy too
 
-The 18:1 chain of the structural subspecies is a `SLM:18C1DB`, and it does not say where the double bond is. The isomeric subspecies know it is at position 9 in the cis form, so their chains are a `SLM:18C1DB_9Z`. That class is a subclass of `SLM:18C1DB`.
+The 18:1 chain of the structural subspecies is a `SLM:18C1DB`, and it does not say where the double bond is.
+The isomeric subspecies know it is at position 9 in the cis form, so their chains are a `SLM:18C1DB_9Z`.
+That class is a subclass of `SLM:18C1DB`.
 
-This means one query can find every lipid with an 18:1 chain, whether or not the double bond position is known. The `rdfs:subClassOf*` path goes up from each part's chain class, so it also matches `SLM:18C1DB_9Z`.
+This means one query can find every lipid with an 18:1 chain, whether or not the double bond position is known.
+The `rdfs:subClassOf*` path goes up from each part's chain class, so it also matches `SLM:18C1DB_9Z`.
 
 ```sparql fixture=swisslipids-parts
 PREFIX SLM: <https://swisslipids.org/rdf/SLM_>
@@ -208,6 +232,7 @@ WHERE {
 ORDER BY ?abbreviation
 ```
 
-The same is true for `SLM:derivedFrom`. The structural subspecies points to a ChEBI class for "an octadecenoate", while the isomeric subspecies point to the exact one, (9Z)-octadecenoate (`CHEBI:30823`).
+The same is true for `SLM:derivedFrom`.
+The structural subspecies points to a ChEBI class for "an octadecenoate", while the isomeric subspecies point to the exact one, (9Z)-octadecenoate (`CHEBI:30823`).
 
 The [next page](03_chebi_extension.md) adds the rank, which says how detailed the lipid's description is, and shows how ranks, names and ChEBI fit together.

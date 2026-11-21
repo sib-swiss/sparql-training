@@ -5,7 +5,8 @@ order: 4
 
 # SwissLipids: SPARQL and RDF tutorials
 
-[SwissLipids](https://www.swisslipids.org/) is a knowledge resource for lipids. It is built as an extension of [ChEBI](https://www.ebi.ac.uk/chebi/), so every lipid is also a ChEBI-style chemical entity with a name, a structure and a picture.
+[SwissLipids](https://www.swisslipids.org/) is a knowledge resource for lipids.
+It is built as an extension of [ChEBI](https://www.ebi.ac.uk/chebi/), so every lipid is also a ChEBI-style chemical entity with a name, a structure and a picture.
 
 The tutorial pages:
 
