@@ -38,6 +38,7 @@ export function parseMarkdownSegments(markdown) {
     const m = lines[i].match(/^```(\S*)\s*(.*)$/);
     if (m) {
       flushProse();
+      const line = i + 1;
       const lang = m[1];
       const attrs = parseFenceAttrs(`${lang} ${m[2]}`);
       const content = [];
@@ -46,7 +47,7 @@ export function parseMarkdownSegments(markdown) {
         content.push(lines[i]);
         i++;
       }
-      segments.push({ type: 'fence', lang, attrs, content: content.join('\n') });
+      segments.push({ type: 'fence', lang, attrs, content: content.join('\n'), line });
     } else {
       proseBuf.push(lines[i]);
     }
