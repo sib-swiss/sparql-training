@@ -1,5 +1,34 @@
 ---
 nav: GO terms & keywords
+description: >-
+  Query UniProtKB's up:classifiedWith annotations with SPARQL, covering
+  both GO terms and UniProt keywords: grouping GO terms by their top-level
+  branch, finding proteins for a GO term, batch lookup by mnemonic, and
+  counting proteins by keyword.
+keywords: "UniProtKB, SPARQL, Gene Ontology, GO terms, keywords, classification, batch lookup, VALUES"
+audience:
+  "@type": Audience
+  audienceType: Biologists and Computer Scientists
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-7449-1266
+    name: Jerven Bolleman
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutorial
+teaches:
+  - Distinguish GO terms from UniProt keywords sharing the same up:classifiedWith predicate
+  - Group a protein's GO terms into biological_process/cellular_component/molecular_function
+  - Look up GO annotations for a batch of proteins by mnemonic with VALUES, the SPARQL equivalent of a biomaRt batch call
+  - Count reviewed proteins classified with a specific UniProt keyword
+timeRequired: PT25M
 ---
 
 # GO terms & keywords
