@@ -7,11 +7,8 @@ nav: Hierarchy & ranks
 The [previous page](02_components.md) showed the parts of a lipid.
 This page covers how SwissLipids orders its lipids: a hierarchy of classes, a **rank** that says how detailed a lipid description is, and the naming rules that go with each rank.
 
-SwissLipids builds its hierarchy with `rdfs:subClassOf`, just like ChEBI does.
+SwissLipids builds its hierarchy with `rdfs:subClassOf`, just like ChEBI and most other ontologies.
 The rank and the other extras are a few predicates in the `SLM:` namespace on top of that.
-
-The data model used here is the one in the SwissLipids RDF conversion (`ontology.ttl` and `swisslipids-shapes.ttl`).
-The `SLM:` prefix is `https://swisslipids.org/rdf/SLM_`.
 
 ## Rank: how detailed is the description?
 
@@ -141,9 +138,6 @@ Some extra marks can appear on a chain, at any rank:
 - `O-` marks an alkyl ether bond and `P-` marks an alkenyl ether bond, which is the plasmalogen form.
 - `iso` marks an iso-branched chain, and a number with `me` marks a methyl branch, like `13:0-11me`.
 - A hydroxyl group on a chain is written with its position, like `24:0(2OH)`.
-
-One more thing to know: an `skos:altLabel` can hold more than one abbreviation in a single string, split by ` | `, like `"LPC(16:0/0:0) | PC(16:0/0:0)"`.
-So when you look up a lipid by its abbreviation, use `CONTAINS` instead of `=`.
 
 The query below uses the slash rule.
 It finds every lipid whose abbreviation has a slash, which means the chain order is known.

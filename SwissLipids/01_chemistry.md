@@ -5,8 +5,8 @@ nav: Names, structures & images
 # SwissLipids: names, structures and images
 
 [SwissLipids](https://www.swisslipids.org/) describes lipids as RDF.
-Each SwissLipids entry is an [owl class](https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/
-#Classes). A SwissLipids entry at any rank is still an `owl:Class`, even the Lipid Class concept is an `owl:Class`. Every SwissLipid entry has as much information as possible. This includes [SMILES](https://en.wikipedia.org/wiki/Simplified_Molecular_Input_Line_Entry_System).If the SwissLipids entry has a complete known chemical structure we include an [InChI and InChIKey](https://en.wikipedia.org/wiki/International_Chemical_Identifier), we then also include an image.
+Each SwissLipids entry is an [owl:Class](https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/#Classes).
+A SwissLipids entry at any rank is still an `owl:Class`, even the Lipid Class concept is an `owl:Class`. Every SwissLipid entry has as much information as possible. This includes [SMILES](https://en.wikipedia.org/wiki/Simplified_Molecular_Input_Line_Entry_System).If the SwissLipids entry has a complete known chemical structure we include an [InChI and InChIKey](https://en.wikipedia.org/wiki/International_Chemical_Identifier), we then also include an image.
 
 This page goes describes these basics.
 The [next page](02_components.md) covers the chains a lipid is made of, and the page after that covers what SwissLipids adds on top of ChEBI.
