@@ -8,7 +8,7 @@
 // local fixture at all, make real network calls to live public endpoints
 // during verification -- that's intentional: it's the only way to actually
 // verify a federated or live example works, not just that it parses.
-import { readFileSync } from 'node:fs';
+import { readFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QueryEngine } from '@comunica/query-sparql';
@@ -27,7 +27,7 @@ const FILES = PAGES.map((page) => page.src);
 function extractBlocks(markdown) {
   return parseMarkdownSegments(markdown)
     .filter((s) => s.type === 'fence' && (s.lang === 'turtle' || s.lang === 'sparql'))
-    .map(({ lang, attrs, content }) => ({ lang, attrs, content }));
+    .map(({ lang, attrs, content, line }) => ({ lang, attrs, content, line }));
 }
 
 // See site/assets/js/sparql-runner.js's extractServiceUris/buildQueryContext
@@ -66,13 +66,55 @@ function buildLiveQueryContext(query, endpoint) {
   return { sources, lenient: true };
 }
 
+// Failures are easy to miss among 100+ OK lines, so each one is printed in
+// red, listed again at the end, and on GitHub Actions also shown as an error
+// on the failing line of the pull request and in the job summary.
+const useColor = process.stdout.isTTY || Boolean(process.env.GITHUB_ACTIONS) || Boolean(process.env.FORCE_COLOR);
+const red = (text) => (useColor ? `\x1b[1;31m${text}\x1b[0m` : text);
+const green = (text) => (useColor ? `\x1b[1;32m${text}\x1b[0m` : text);
+
+const failures = [];
 let totalOk = 0;
-let totalFail = 0;
+
+function fail(file, block, label, message) {
+  failures.push({ file, line: block.line, label, message });
+  console.log(`  ${red('FAIL')} ${label} ${file}:${block.line}`);
+  console.log(`       ${red(message)}`);
+}
+
+// GitHub annotation text must escape %, CR and LF.
+function annotationEscape(text) {
+  return text.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+}
+
+async function runQuery(engine, query, context) {
+  if (isAskQuery(query)) {
+    return { ok: true, text: `ASK OK -> ${await engine.queryBoolean(query, context)}` };
+  }
+  const bindings = await (await engine.queryBindings(query, context)).toArray();
+  if (bindings.length === 0) return { ok: false, text: 'SELECT returned zero rows' };
+  return { ok: true, text: `SELECT OK -> ${bindings.length} row(s)` };
+}
+
+async function check(engine, file, block, label, query, context) {
+  try {
+    const result = await runQuery(engine, query, context);
+    if (result.ok) {
+      console.log(`  ${label} ${result.text}`);
+      totalOk++;
+    } else {
+      fail(file, block, label, result.text);
+    }
+  } catch (err) {
+    fail(file, block, label, `QUERY ERROR: ${err.message}`);
+  }
+}
 
 for (const file of FILES) {
   const markdown = readFileSync(path.join(ROOT, file), 'utf8');
   const blocks = extractBlocks(markdown);
   const stores = {};
+  const brokenFixtures = {};
 
   console.log(`\n=== ${file} ===`);
 
@@ -86,8 +128,8 @@ for (const file of FILES) {
         stores[id] = store;
         console.log(`  [fixture ${id}] OK (${store.size} quads)`);
       } catch (err) {
-        console.log(`  [fixture ${id}] PARSE ERROR: ${err.message}`);
-        totalFail++;
+        brokenFixtures[id] = block.line;
+        fail(file, block, `[fixture ${id}]`, `PARSE ERROR: ${err.message}`);
       }
     }
   }
@@ -96,61 +138,54 @@ for (const file of FILES) {
   for (const block of blocks) {
     if (block.lang === 'sparql' && block.attrs.fixture) {
       const id = block.attrs.fixture;
+      const label = `[query -> ${id}]`;
       const store = stores[id];
+      if (brokenFixtures[id]) {
+        console.log(`  ${label} SKIPPED (fixture failed to parse, see ${file}:${brokenFixtures[id]})`);
+        continue;
+      }
       if (!store) {
-        console.log(`  [query -> ${id}] NO FIXTURE`);
-        totalFail++;
+        fail(file, block, label, `NO FIXTURE: no \`turtle fixture=${id}\` block on this page`);
         continue;
       }
       if (block.content.includes('***')) {
-        console.log(`  [query -> ${id}] SKIPPED (unsolved exercise with *** blanks, expected to fail as written)`);
+        console.log(`  ${label} SKIPPED (unsolved exercise with *** blanks, expected to fail as written)`);
         continue;
       }
-      try {
-        const context = buildQueryContext(block.content, store);
-        if (isAskQuery(block.content)) {
-          const result = await engine.queryBoolean(block.content, context);
-          console.log(`  [query -> ${id}] ASK OK -> ${result}`);
-        } else {
-          const stream = await engine.queryBindings(block.content, context);
-          const bindings = await stream.toArray();
-          console.log(`  [query -> ${id}] SELECT OK -> ${bindings.length} row(s)`);
-          if (bindings.length === 0) {
-            console.log('    !! WARNING: zero rows');
-            totalFail++;
-          }
-        }
-        totalOk++;
-      } catch (err) {
-        console.log(`  [query -> ${id}] QUERY ERROR: ${err.message}`);
-        totalFail++;
-      }
+      await check(engine, file, block, label, block.content, buildQueryContext(block.content, store));
     } else if (block.lang === 'sparql' && block.attrs.live) {
       const endpoint = block.attrs.live;
-      try {
-        const context = buildLiveQueryContext(block.content, endpoint);
-        if (isAskQuery(block.content)) {
-          const result = await engine.queryBoolean(block.content, context);
-          console.log(`  [live -> ${endpoint}] ASK OK -> ${result}`);
-        } else {
-          const stream = await engine.queryBindings(block.content, context);
-          const bindings = await stream.toArray();
-          console.log(`  [live -> ${endpoint}] SELECT OK -> ${bindings.length} row(s)`);
-          if (bindings.length === 0) {
-            console.log('    !! WARNING: zero rows');
-            totalFail++;
-          }
-        }
-        totalOk++;
-      } catch (err) {
-        console.log(`  [live -> ${endpoint}] QUERY ERROR: ${err.message}`);
-        totalFail++;
-      }
+      await check(engine, file, block, `[live -> ${endpoint}]`, block.content, buildLiveQueryContext(block.content, endpoint));
     } else if (block.lang === 'sparql' && block.attrs.reference) {
       console.log(`  [reference: ${block.attrs.reference.slice(0, 60)}] (not executed, by design)`);
     }
   }
 }
 
-console.log(`\n\nTOTAL: ${totalOk} ok, ${totalFail} failed`);
-if (totalFail > 0) process.exit(1);
+console.log(`\n\nTOTAL: ${totalOk} ok, ${failures.length} failed`);
+
+if (failures.length > 0) {
+  console.log(red(`\n${failures.length} FAILED:`));
+  for (const f of failures) {
+    console.log(red(`  ${f.file}:${f.line} ${f.label} ${f.message}`));
+  }
+} else {
+  console.log(green('All examples passed.'));
+}
+
+if (process.env.GITHUB_ACTIONS) {
+  for (const f of failures) {
+    console.log(`::error file=${f.file},line=${f.line},title=${annotationEscape(f.label)}::${annotationEscape(f.message)}`);
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const cell = (text) => text.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+    const summary = failures.length === 0
+      ? `### Example check: all ${totalOk} passed\n`
+      : `### Example check: ${failures.length} failed, ${totalOk} passed\n\n` +
+        '| Where | Block | Error |\n|---|---|---|\n' +
+        failures.map((f) => `| \`${f.file}:${f.line}\` | ${cell(f.label)} | ${cell(f.message)} |`).join('\n') + '\n';
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+  }
+}
+
+if (failures.length > 0) process.exit(1);

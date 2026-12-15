@@ -181,3 +181,7 @@ code changes - a typo in a fence attribute (e.g. a `fixture=` id that
 doesn't match between the data block and the query block) is a silent no-op
 in the renderer but a hard failure in the verifier, so the verifier is what
 actually catches many bugs.
+
+Every pull request to `master` runs `npm run verify` and `npm run build` on GitHub Actions (`.github/workflows/verify.yml`).
+A failing example is printed in red as `FAIL` with its `file:line`, and all failures are listed again at the end of the output.
+On GitHub the failures also show up as errors on the changed lines of the pull request, and as a table in the run's summary page.
