@@ -124,6 +124,28 @@ structure (see `site/lib/pages.mjs`):
    relative path from its Markdown (see `basic/assets/`) - the build
    copies it next to the built page automatically; no registration needed.
 
+## Adding Bioschemas markup to a page
+
+A page can carry [Bioschemas TrainingMaterial](https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE)
+markup as JSON-LD.
+TrainingMaterial (a schema.org `LearningResource`) is the profile for a single tutorial page, while `Course`/`CourseInstance` is for a taught course with a schedule.
+See `Rhea/01_rhea.md` for an example.
+
+1. Put the fields in the page's YAML front matter, next to `nav:`.
+   Quote a `nav:` value that contains `: `.
+   The front matter is removed before the page is rendered.
+2. The keys are schema.org property names, written in schema.org shape (for example `author` as a list of `Person`/`Organization` objects).
+   The build passes them through as they are.
+   `description` and `keywords` are the minimum.
+   Add others that apply: `audience`, `author`, `competencyRequired`, `educationalLevel`, `learningResourceType`, `teaches`, `timeRequired`.
+3. Don't set `name`, `url`, `@id` or `inLanguage`.
+   `buildBioschemasJsonLd()` in `site/build.mjs` fills them in from the page title and output path.
+   The site keys `nav` and `order` are left out of the JSON-LD.
+4. A page with only `nav:` in its front matter gets no JSON-LD.
+5. The build also combines all pages' markup into `data/schema-org.jsonld`, `data/schema-org.ttl` and `data/schema-org.nt` (see `writeBioschemasAggregate()`).
+   The combined file's `@context` is `{"@vocab": "http://schema.org/"}`, not the `"https://schema.org/"` string.
+   The string form makes `jsonld.toRDF()` download the schema.org context on every build.
+
 ## Adding a new *kind* of fence block
 
 The conventions above are all you need for an ordinary tutorial page.
@@ -158,4 +180,4 @@ Run `npm run build && npm run verify` after any content change, not just
 code changes - a typo in a fence attribute (e.g. a `fixture=` id that
 doesn't match between the data block and the query block) is a silent no-op
 in the renderer but a hard failure in the verifier, so the verifier is what
-actually catches it.
+actually catches many bugs.

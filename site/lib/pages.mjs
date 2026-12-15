@@ -12,21 +12,19 @@
 //   it the page's first `# heading` is used.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { load as loadYaml } from 'js-yaml';
 
 const SKIPPED_DIRECTORIES = new Set(['node_modules', 'site']);
 const README = 'README.md';
 const HOME = 'index.md';
 
-// A leading `---` block of plain `key: value` lines. Returns the values and
-// the markdown after the block.
+// A leading `---` YAML block. Returns the parsed values and the markdown after
+// the block. Besides `nav`/`order`, a page's front matter can hold its
+// Bioschemas fields (see site/build.mjs).
 export function splitFrontMatter(markdown) {
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   if (!match) return { data: {}, body: markdown };
-  const data = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const pair = line.match(/^([\w-]+):\s*(.*)$/);
-    if (pair) data[pair[1]] = pair[2].trim();
-  }
+  const data = loadYaml(match[1]) ?? {};
   return { data, body: markdown.slice(match[0].length).replace(/^\r?\n/, '') };
 }
 

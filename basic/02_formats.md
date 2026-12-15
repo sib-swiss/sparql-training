@@ -1,5 +1,31 @@
 ---
 nav: RDF file formats
+description: >-
+  The same RDF triple written four different ways - Turtle, N-Triples,
+  RDF/XML and JSON-LD - so you recognize them as exactly the same
+  underlying data the next time you meet one in the wild.
+keywords: "RDF, Turtle, N-Triples, RDF/XML, JSON-LD, serialization"
+audience:
+  "@type": Audience
+  audienceType: Biologists and Computer Scientists
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-7449-1266
+    name: Jerven Bolleman
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+educationalLevel: Beginner
+learningResourceType: tutorial
+teaches:
+  - Recognize Turtle, N-Triples, RDF/XML and JSON-LD as different serializations of the same RDF graph
+  - Read a triple written with full angle-bracketed IRIs and no prefixes (N-Triples)
+  - Explain why the choice of serialization never changes the underlying triples
+timeRequired: PT10M
 ---
 
 # RDF file formats: same triples, different clothes

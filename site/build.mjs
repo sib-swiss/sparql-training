@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import MarkdownIt from 'markdown-it';
+import jsonld from 'jsonld';
+import { Parser as N3Parser, Writer as N3Writer } from 'n3';
 import { parseFenceAttrs } from './lib/blocks.mjs';
 import { findPages, splitFrontMatter } from './lib/pages.mjs';
 import { exportNotebooks } from './export-notebooks.mjs';
@@ -10,6 +12,7 @@ import { exportNotebooks } from './export-notebooks.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '_site');
+const SITE_URL = 'https://sib-swiss.github.io/sparql-training/';
 
 // Ordered list of pages that make up the site nav, found from the directory
 // structure -- see site/lib/pages.mjs for the rules. Pages sharing a `group`
@@ -318,18 +321,56 @@ function renderNotebookLink(base, notebookPath) {
   );
 }
 
+// Bioschemas TrainingMaterial profile (a schema.org LearningResource). There
+// is no Bioschemas "CourseMaterial" type; TrainingMaterial is the one for a
+// single tutorial page. A page opts in by putting the fields it can't infer
+// (description, keywords, author, teaches, ...) in its front matter. name,
+// @id and url are computed here, so they are not repeated in the page.
+const BIOSCHEMAS_TRAININGMATERIAL_PROFILE = 'https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE';
+
+// Front matter keys used by the site itself, not part of the JSON-LD.
+const SITE_KEYS = new Set(['nav', 'order']);
+
+function buildBioschemasJsonLd(page, frontMatter, title) {
+  const data = Object.fromEntries(Object.entries(frontMatter).filter(([key]) => !SITE_KEYS.has(key)));
+  if (Object.keys(data).length === 0) return null;
+
+  const url = `${SITE_URL}${page.out}`;
+  return {
+    '@context': 'https://schema.org/',
+    '@type': 'LearningResource',
+    '@id': url,
+    'http://purl.org/dc/terms/conformsTo': { '@id': BIOSCHEMAS_TRAININGMATERIAL_PROFILE, '@type': 'CreativeWork' },
+    name: title,
+    url,
+    inLanguage: 'en',
+    ...data,
+  };
+}
+
+function renderBioschemas(doc) {
+  if (!doc) return '';
+  return `<script type="application/ld+json">\n${JSON.stringify(doc, null, 2)}\n</script>`;
+}
+
+// Returns every page's Bioschemas JSON-LD object, for writeBioschemasAggregate().
 function buildPages(md, layout, notebookFor) {
+  const bioschemasDocs = [];
+
   for (const page of PAGES) {
     const srcPath = path.join(ROOT, page.src);
-    const markdown = splitFrontMatter(readFileSync(srcPath, 'utf8')).body;
+    const { data: frontMatter, body: markdown } = splitFrontMatter(readFileSync(srcPath, 'utf8'));
     const title = extractTitle(markdown, page.title);
     const env = {};
     const contentHtml = md.render(markdown, env);
     const base = depthPrefix(page.out);
+    const doc = buildBioschemasJsonLd(page, frontMatter, title);
+    if (doc) bioschemasDocs.push(doc);
 
     const html = layout
       .replaceAll('{{TITLE}}', escapeHtml(title))
       .replaceAll('{{BASE}}', base)
+      .replace('{{BIOSCHEMAS}}', renderBioschemas(doc))
       .replace('{{NAV}}', renderNav(page.out))
       .replace('{{NOTEBOOK}}', renderNotebookLink(base, notebookFor.get(page.out)))
       .replace('{{TOC}}', renderPageToc(env.headings))
@@ -347,6 +388,44 @@ function buildPages(md, layout, notebookFor) {
       cpSync(srcAssets, path.join(path.dirname(outPath), 'assets'), { recursive: true });
     }
   }
+
+  return bioschemasDocs;
+}
+
+// Writes all pages' Bioschemas markup as one file in data/: JSON-LD, Turtle
+// and N-Triples. The combined @context is an inline @vocab map, not the
+// "https://schema.org/" string, so jsonld.toRDF() does not fetch the
+// schema.org context over the network on every build.
+async function writeBioschemasAggregate(docs) {
+  const dataDir = path.join(OUT, 'data');
+  mkdirSync(dataDir, { recursive: true });
+
+  const graph = docs.map(({ '@context': _dropped, ...rest }) => rest);
+  const combined = { '@context': { '@vocab': 'http://schema.org/' }, '@graph': graph };
+
+  writeFileSync(path.join(dataDir, 'schema-org.jsonld'), JSON.stringify(combined, null, 2));
+  console.log('wrote data/schema-org.jsonld');
+
+  const nquads = await jsonld.toRDF(combined, { format: 'application/n-quads' });
+  const quads = new N3Parser({ format: 'N-Quads' }).parse(nquads);
+
+  function write(writer, filename) {
+    return new Promise((resolve, reject) => {
+      writer.addQuads(quads);
+      writer.end((err, result) => {
+        if (err) return reject(err);
+        writeFileSync(path.join(dataDir, filename), result);
+        console.log('wrote data/' + filename);
+        resolve();
+      });
+    });
+  }
+
+  await write(new N3Writer({ format: 'N-Triples' }), 'schema-org.nt');
+  await write(
+    new N3Writer({ prefixes: { schema: 'http://schema.org/', dct: 'http://purl.org/dc/terms/' } }),
+    'schema-org.ttl'
+  );
 }
 
 function buildRedirects() {
@@ -363,7 +442,7 @@ function buildRedirects() {
   }
 }
 
-function main() {
+async function main() {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
@@ -373,7 +452,8 @@ function main() {
 
   const md = buildMarkdownRenderer();
   const layout = readFileSync(path.join(__dirname, 'templates/layout.html'), 'utf8');
-  buildPages(md, layout, notebookFor);
+  const bioschemasDocs = buildPages(md, layout, notebookFor);
+  await writeBioschemasAggregate(bioschemasDocs);
   buildRedirects();
 
   console.log(`\nBuilt site into ${path.relative(ROOT, OUT)}/`);
@@ -384,5 +464,5 @@ function main() {
 // imports `PAGES` from it, which must not have the side effect of building
 // the whole site.
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
+  await main();
 }
