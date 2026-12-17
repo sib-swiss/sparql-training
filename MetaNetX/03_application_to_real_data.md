@@ -1,5 +1,30 @@
 ---
 nav: Application to real data
+description: >-
+  Check a real metabolomics feature list for invalid identifiers, duplicates,
+  cross-database inconsistencies and generic/specific collisions with MetaNetX.
+keywords: "MetaNetX, SPARQL, metabolomics, data quality, metabolite identification"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticians and metabolomics data analysts
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutorial
+teaches:
+  - Find unmapped and duplicate identifiers in a metabolomics feature list
+  - Detect a generic/specific identifier collision in a metabolomics feature list
+timeRequired: PT10M
 ---
 
 # Application to real data

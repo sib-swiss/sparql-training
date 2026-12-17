@@ -1,5 +1,30 @@
 ---
 nav: Isomer relationships
+description: >-
+  Use mnx:chemIsom to tell a generic metabolite apart from its stereospecific
+  isomers, for the alanine and glucose 6-phosphate families.
+keywords: "MetaNetX, SPARQL, isomers, stereochemistry, chemIsom, property paths"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticians and metabolomics data analysts
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutorial
+teaches:
+  - Distinguish a generic metabolite entity from its stereospecific isomers using mnx:chemIsom
+  - Use a SPARQL property path to walk a chemIsom relationship graph in both directions
+timeRequired: PT10M
 ---
 
 # Isomer relationships: from generic to specific

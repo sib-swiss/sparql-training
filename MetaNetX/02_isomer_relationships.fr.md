@@ -1,3 +1,32 @@
+---
+description: >-
+  Utiliser mnx:chemIsom pour distinguer un métabolite générique de ses
+  isomères stéréospécifiques, pour les familles alanine et glucose
+  6-phosphate.
+keywords: "MetaNetX, SPARQL, isomères, stéréochimie, chemIsom, chemins de propriété"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticiens et analystes de données en métabolomique
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutoriel
+teaches:
+  - "Distinguer une entité métabolite générique de ses isomères stéréospécifiques via mnx:chemIsom"
+  - "Utiliser un chemin de propriété SPARQL pour parcourir un graphe de relations chemIsom dans les deux sens"
+timeRequired: PT10M
+---
+
 # Relations isomères : du générique au spécifique
 
 ## Contexte

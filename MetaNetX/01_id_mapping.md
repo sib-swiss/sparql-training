@@ -1,5 +1,29 @@
 ---
 nav: ID mapper
+description: >-
+  Map external metabolite identifiers (ChEBI, HMDB, KEGG, ...) to MetaNetX's
+  reconciled MNXM sets with a SPARQL VALUES query.
+keywords: "MetaNetX, SPARQL, metabolite identification, ID mapping, ChEBI, HMDB, KEGG"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticians and metabolomics data analysts
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutorial
+teaches:
+  - Map an external identifier (ChEBI, HMDB, KEGG, ...) to its MetaNetX MNXM set with a SPARQL VALUES query
+timeRequired: PT10M
 ---
 
 # ID mapper: retrieving cross-database identifiers

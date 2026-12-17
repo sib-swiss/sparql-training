@@ -1,5 +1,29 @@
 ---
 nav: Introduction
+description: >-
+  Why the same metabolite can have many identifiers across databases, and how
+  MetaNetX reconciles them into sets of equivalent chemical entities.
+keywords: "MetaNetX, metabolomics, metabolite identification, identifier reconciliation"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticians and metabolomics data analysts
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+educationalLevel: Beginner
+learningResourceType: tutorial
+teaches:
+  - Explain why one metabolite can have many identifiers across databases
+  - Describe how MetaNetX groups equivalent chemical entities into MNXM sets
+timeRequired: PT5M
 ---
 
 # Introduction

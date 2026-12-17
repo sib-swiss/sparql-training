@@ -1,3 +1,32 @@
+---
+description: >-
+  Vérifier une vraie liste de features de métabolomique avec MetaNetX :
+  identifiants invalides, doublons, incohérences entre bases de données et
+  collisions générique/spécifique.
+keywords: "MetaNetX, SPARQL, métabolomique, qualité des données, identification des métabolites"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticiens et analystes de données en métabolomique
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutoriel
+teaches:
+  - "Trouver les identifiants non mappés et les doublons dans une liste de features de métabolomique"
+  - "Détecter une collision générique/spécifique dans une liste d'identifiants de métabolomique"
+timeRequired: PT10M
+---
+
 # Application sur des données réelles
 
 ## Contexte

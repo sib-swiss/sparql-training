@@ -1,3 +1,31 @@
+---
+description: >-
+  Pourquoi un même métabolite peut avoir de nombreux identifiants selon les
+  bases de données, et comment MetaNetX les harmonise en ensembles d'entités
+  chimiques équivalentes.
+keywords: "MetaNetX, métabolomique, identification des métabolites, harmonisation des identifiants"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticiens et analystes de données en métabolomique
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+educationalLevel: Beginner
+learningResourceType: tutoriel
+teaches:
+  - "Expliquer pourquoi un métabolite peut avoir de nombreux identifiants selon les bases de données"
+  - "Décrire comment MetaNetX regroupe les entités chimiques équivalentes en ensembles MNXM"
+timeRequired: PT5M
+---
+
 # Introduction
 
 Les bases de données de réseaux métaboliques contiennent des métabolites qui agissent comme substrats et produits des réactions biochimiques. Cependant, il existe de nombreuses incohérences dans les noms ou les structures chimiques entre les différentes bases de données, ainsi que dans leurs références croisées.

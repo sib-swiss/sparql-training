@@ -1,3 +1,31 @@
+---
+description: >-
+  Faire correspondre des identifiants de métabolites externes (ChEBI, HMDB,
+  KEGG, ...) aux ensembles MNXM réconciliés de MetaNetX avec une requête
+  SPARQL VALUES.
+keywords: "MetaNetX, SPARQL, identification des métabolites, correspondance d'identifiants, ChEBI, HMDB, KEGG"
+audience:
+  "@type": Audience
+  audienceType: bioinformaticiens et analystes de données en métabolomique
+author:
+  - "@type": Person
+    "@id": https://orcid.org/0000-0002-9619-1707
+    name: Florence Mehl
+    affiliation:
+      "@type": Organization
+      "@id": https://ror.org/002n09z45
+      name: SIB Swiss Institute of Bioinformatics
+  - "@type": Organization
+    "@id": https://ror.org/002n09z45
+    name: SIB Swiss Institute of Bioinformatics
+competencyRequired: SPARQL
+educationalLevel: Intermediate
+learningResourceType: tutoriel
+teaches:
+  - "Faire correspondre un identifiant externe (ChEBI, HMDB, KEGG, ...) à son ensemble MNXM dans MetaNetX avec une requête SPARQL VALUES"
+timeRequired: PT10M
+---
+
 # ID Mapper : retrouver les identifiants cross-base
 
 ## Contexte
