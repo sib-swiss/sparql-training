@@ -56,14 +56,9 @@ function buildQueryContext(query, store) {
 
 // For `sparql live="<endpoint>"` blocks: no local fixture, run directly
 // against the real endpoint (see sparql-runner.js's buildLiveQueryContext).
+// The endpoint is the only source, so it runs any SERVICE clause itself.
 function buildLiveQueryContext(query, endpoint) {
-  const sources = [
-    { type: 'sparql', value: endpoint },
-    ...extractServiceUris(query)
-      .filter((uri) => uri !== endpoint)
-      .map((value) => ({ type: 'sparql', value })),
-  ];
-  return { sources, lenient: true };
+  return { sources: [{ type: 'sparql', value: endpoint }], lenient: true };
 }
 
 // Failures are easy to miss among 100+ OK lines, so each one is printed in

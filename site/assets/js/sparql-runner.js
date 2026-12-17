@@ -112,12 +112,12 @@
   // runs directly against a real public endpoint (needed for examples like
   // FROM/GRAPH clauses over named graphs that only exist on that endpoint,
   // or whole-database questions a small fixture can't meaningfully answer).
+  // The endpoint is the only source, so Comunica hands it the whole query and
+  // the endpoint runs any SERVICE clause itself. Adding the SERVICE URIs as
+  // extra sources here makes Comunica federate client-side instead, which
+  // silently returned no rows for the SwissLipids -> MetaNetX example.
   function buildLiveQueryContext(query, endpoint) {
-    var sources = [{ type: 'sparql', value: endpoint }];
-    extractServiceUris(query).forEach(function (uri) {
-      if (uri !== endpoint) sources.push({ type: 'sparql', value: uri });
-    });
-    return { sources: sources, lenient: true };
+    return { sources: [{ type: 'sparql', value: endpoint }], lenient: true };
   }
 
   // `baseIRI` defaults to a fixed placeholder for this site's own fixtures
@@ -256,6 +256,12 @@
     return '"' + text + '"' + suffix;
   }
 
+  // A `data:image/...` IRI, such as the embedded PNG in a foaf:depiction, is
+  // drawn as its picture instead of as a long base64 label.
+  function isImageIri(value) {
+    return value.indexOf('data:image/') === 0;
+  }
+
   function buildGraphData(store, prefixes) {
     var nodesMap = new Map();
     var links = [];
@@ -278,6 +284,8 @@
           // literal "male" doesn't mean they're the same node.
           var label = literalLabel(quad.object, prefixes);
           o = ensureNode('literal:' + literalCount++ + ':' + quad.subject.value, 'literal', label, label);
+        } else if (isImageIri(quad.object.value)) {
+          o = ensureNode(quad.object.value, 'image', '', 'Embedded image');
         } else {
           o = ensureNode(quad.object.value, 'resource', shortLabel(quad.object.value, prefixes), quad.object.value);
         }
@@ -321,6 +329,8 @@
           var label = literalLabel(quad.object, group.prefixes);
           var literalId = 'literal:' + group.source + ':' + literalCount++ + ':' + quad.subject.value;
           o = ensureNode(literalId, 'literal', label, label, group.source);
+        } else if (isImageIri(quad.object.value)) {
+          o = ensureNode(quad.object.value, 'image', '', 'Embedded image', group.source);
         } else {
           o = ensureNode(quad.object.value, 'resource', shortLabel(quad.object.value, group.prefixes), quad.object.value, group.source);
         }
@@ -365,6 +375,7 @@
 
   function nodeRadius(d) {
     if (d.kind === 'literal') return 7;
+    if (d.kind === 'image') return 24;
     return 9 + Math.min(14, Math.sqrt(d.degree) * 4);
   }
 
@@ -531,6 +542,18 @@
         var h = 22;
         g.append('rect').attr('x', -w / 2).attr('y', -h / 2).attr('width', w).attr('height', h).attr('rx', 5);
         g.append('text').attr('dy', 4).text(d.label);
+      } else if (d.kind === 'image') {
+        // The node id is the data: IRI itself, so it can be the image source.
+        // A small frame sits behind it, styled in style.css.
+        var size = 40;
+        g.append('rect').attr('x', -size / 2 - 3).attr('y', -size / 2 - 3).attr('width', size + 6).attr('height', size + 6);
+        g.append('image')
+          .attr('href', d.id)
+          .attr('x', -size / 2)
+          .attr('y', -size / 2)
+          .attr('width', size)
+          .attr('height', size)
+          .attr('preserveAspectRatio', 'xMidYMid meet');
       } else {
         var r = nodeRadius(d);
         var circle = g.append('circle').attr('r', r);
